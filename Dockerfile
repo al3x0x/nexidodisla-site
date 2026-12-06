@@ -14,7 +14,7 @@ COPY . .
 RUN hugo --gc --minify --panicOnWarning
 
 # ---------- Stage 2: serve it with unprivileged nginx ----------
-FROM nginxinc/nginx-unprivileged:1.29-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /src/public /usr/share/nginx/html
 EXPOSE 8080
