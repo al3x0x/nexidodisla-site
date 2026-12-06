@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="page">
+  <header class="page-head"><h1>404: no rows returned</h1></header>
+  <div class="terminal"><pre class="terminal-body"><span class="t-prompt">nexido=#</span> <span class="t-kw">SELECT</span> * <span class="t-kw">FROM</span> pages <span class="t-kw">WHERE</span> url = current_url;
+<span class="t-dim">(0 rows)</span></pre></div>
+  <p><a class="btn btn-primary" href="{{ "/" | relURL }}">Back to home</a></p>
+</section>
+{{ end }}

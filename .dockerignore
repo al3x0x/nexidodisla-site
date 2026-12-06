@@ -1,0 +1,9 @@
+.git
+.github
+public
+resources/_gen
+.env
+docs
+ideas
+*.md
+!content/**/*.md

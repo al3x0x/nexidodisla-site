@@ -1,0 +1,10 @@
+[Unit]
+Description=Deploy new nexidodisla.com image if available
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+Environment=APP_DIR=/opt/nexidodisla-site
+ExecStart=/opt/nexidodisla-site/deploy/update.sh

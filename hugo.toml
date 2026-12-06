@@ -1,0 +1,64 @@
+baseURL = "https://nexidodisla.com/"
+locale = "en-US"
+title = "Nexido Disla | Senior Database Engineer"
+enableRobotsTXT = true
+enableGitInfo = false
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  author = "Nexido Disla"
+  fullName = "Nexido Alexander Disla Aybar"
+  tagline = "Senior Database Administrator | Senior Database Engineer"
+  description = "Nexido Disla, Senior Database Engineer with 20 years of Oracle, PostgreSQL, MySQL and SQL Server experience. HA/DR, migrations, performance tuning, cloud and automation."
+  location = "Huntersville, NC, USA"
+  linkedin = "https://www.linkedin.com/in/nexido-alexander-disla-aybar-a0113145"
+  github = "https://github.com/al3x0x"
+  # Email is stored base64-encoded and decoded in the browser to reduce spam scraping.
+  # To change it: echo -n "you@example.com" | base64
+  emailB64 = "bmRpc2xhYUBvdXRsb29rLmNvbQ=="
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 20
+  [[menus.main]]
+    name = "Resume"
+    pageRef = "/resume"
+    weight = 30
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 40
+  [[menus.main]]
+    name = "Blog"
+    pageRef = "/blog"
+    weight = 50
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 60
+
+[markup]
+  [markup.highlight]
+    style = "dracula"
+    noClasses = true
+    tabWidth = 4
+  [markup.goldmark.renderer]
+    unsafe = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[taxonomies]
+  tag = "tags"
+
+[sitemap]
+  changeFreq = "weekly"

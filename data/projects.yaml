@@ -1,0 +1,28 @@
+# Case studies shown on /projects. Keep them generic: no employer-internal names, hostnames or data.
+- title: "35 TB Data Warehouse Migration to Exadata"
+  year: "2011"
+  stack: ["Oracle 9i → 11g", "Exadata", "GoldenGate", "RAC", "RMAN"]
+  problem: "A telecom data warehouse had to move from Oracle 9i to 11g on new Exadata hardware without taking reporting offline."
+  approach: "Combined GoldenGate replication with CTAS bulk loads, built RAC on the target, and validated data integrity table by table before cutover."
+  result: "Near-zero downtime cutover, followed by partitioning and advanced compression to cut storage and speed up queries."
+
+- title: "On-Premises to AWS Database Migration"
+  year: "2023–2024"
+  stack: ["AWS Aurora MySQL", "Aurora PostgreSQL", "RDS", "Oracle", "EC2"]
+  problem: "A mixed Oracle, PostgreSQL and MySQL estate needed to move to AWS while keeping strict availability SLAs."
+  approach: "Led the effort from proof of concept through production cutover, designing high-performance Aurora clusters and RDS deployments."
+  result: "Delivered end to end, from proof of concept to production cutover, with Oracle, PostgreSQL and MySQL workloads running on AWS."
+
+- title: "Data Warehouse I/O Redesign: 400% Faster Queries"
+  year: "2017–2018"
+  stack: ["Oracle", "ASM", "Storage arrays", "SSRS"]
+  problem: "Data warehouse queries at a national utility were bottlenecked on disk I/O."
+  approach: "Analyzed I/O patterns and redesigned how data files were distributed across the disk arrays."
+  result: "Query speed improved by more than 400%, and recurring BI reports were automated with SSRS."
+
+- title: "Data Guard Everywhere: Near-Zero Data Loss"
+  year: "2018–2023"
+  stack: ["Oracle Data Guard", "Oracle 19c", "Veritas NetBackup", "Shareplex"]
+  problem: "A national tax authority's production databases lacked consistent standby protection and centralized backups."
+  approach: "Rolled out Data Guard across all production databases, upgraded 11g to 19c, and centralized backups on NetBackup."
+  result: "Automated failover with near-zero data loss, and one managed backup platform instead of ad-hoc scripts."

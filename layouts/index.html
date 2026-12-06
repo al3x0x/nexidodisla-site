@@ -1,0 +1,78 @@
+{{ define "bodyclass" }}home{{ end }}
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Senior Database Engineer &middot; {{ site.Params.location }}</p>
+    <h1>Nexido Disla</h1>
+    <p class="lead">I design, run and migrate the databases that businesses can't afford to lose. Twenty years across
+      <strong>Oracle</strong>, <strong>PostgreSQL</strong>, <strong>MySQL</strong> and <strong>SQL Server</strong>, from RAC and Exadata to AWS Aurora.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{{ "resume/" | relURL }}">View resume</a>
+      <a class="btn btn-ghost" href="{{ "blog/" | relURL }}">Read the blog</a>
+      <a class="btn btn-ghost" href="{{ "contact/" | relURL }}">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="terminal" aria-label="Profile summary shown as a SQL query result">
+    <div class="terminal-bar"><span></span><span></span><span></span><em>psql: nexido@prod</em></div>
+<pre class="terminal-body"><span class="t-prompt">nexido=#</span> <span class="t-kw">SELECT</span> platform, since, status
+<span class="t-prompt">nexido-#</span> <span class="t-kw">FROM</span>   engineer.stack
+<span class="t-prompt">nexido-#</span> <span class="t-kw">ORDER BY</span> since;
+<span class="t-head">      platform      | since |  status</span>
+<span class="t-dim">--------------------+-------+-----------</span>
+ Oracle RAC / DG    |  2006 | production
+ SQL Server         |  2006 | production
+ MySQL / MariaDB    |  2006 | production
+ PostgreSQL         |  2016 | production
+ AWS RDS / Aurora   |  2023 | production
+ IaC &amp; CI/CD        |  2026 | <span class="t-ok">learning</span>
+<span class="t-dim">(6 rows)</span>
+
+<span class="t-prompt">nexido=#</span> <span class="cursor"></span></pre>
+  </div>
+</section>
+
+<section class="stats" aria-label="Highlights">
+  <div class="stat"><span class="stat-num">20</span><span class="stat-label">years in production databases</span></div>
+  <div class="stat"><span class="stat-num">35&nbsp;TB</span><span class="stat-label">warehouse migrated to Exadata</span></div>
+  <div class="stat"><span class="stat-num">400%</span><span class="stat-label">faster DW queries after I/O redesign</span></div>
+  <div class="stat"><span class="stat-num">0</span><span class="stat-label">RPO/RTO targets on RAC + Data Guard</span></div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2><span class="hash">#</span> What I do</h2>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <h3>High availability &amp; DR</h3>
+      <p>Oracle RAC, Data Guard, GoldenGate and Shareplex designs that keep systems up and data safe, with failover that's tested, not hoped for.</p>
+    </article>
+    <article class="card">
+      <h3>Migrations &amp; upgrades</h3>
+      <p>Version upgrades, platform moves and on-prem-to-cloud migrations with near-zero downtime and table-by-table validation.</p>
+    </article>
+    <article class="card">
+      <h3>Performance tuning</h3>
+      <p>Query optimization, partitioning, compression and storage layout. Finding the real bottleneck, then removing it.</p>
+    </article>
+    <article class="card">
+      <h3>Cloud &amp; automation</h3>
+      <p>AWS RDS and Aurora today, plus infrastructure as code and CI/CD for database changes. This very site is built that way.</p>
+    </article>
+  </div>
+</section>
+
+{{ $posts := where site.RegularPages "Section" "blog" }}
+{{ if $posts }}
+<section class="section">
+  <div class="section-head">
+    <h2><span class="hash">#</span> Latest posts</h2>
+    <a class="more" href="{{ "blog/" | relURL }}">All posts &rarr;</a>
+  </div>
+  <div class="post-list">
+    {{ range first 3 $posts }}{{ partial "post-item.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}

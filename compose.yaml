@@ -1,0 +1,38 @@
+# Runs on the home server (zeus). Copy to /opt/nexidodisla-site/ along with .env (see .env.example).
+name: nexidodisla
+
+services:
+  site:
+    image: ghcr.io/al3x0x/nexidodisla-site:latest
+    container_name: nexido-site
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8080:8080"   # local health checks only; public traffic comes through the tunnel
+    networks: [web]
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: nexido-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - site
+    networks: [web]
+    logging: *logging
+
+networks:
+  web:

@@ -1,0 +1,54 @@
+{{ define "bodyclass" }}resume-page{{ end }}
+{{ define "main" }}
+{{ $r := hugo.Data.resume }}
+<article class="page resume">
+  <header class="page-head resume-head">
+    <div>
+      <h1>{{ $r.name }}</h1>
+      <p class="lead">{{ $r.title }}</p>
+      <p class="muted resume-contact">{{ $r.location }} &middot; <a href="{{ site.Params.linkedin }}">LinkedIn</a> &middot; <a href="{{ "/" | absURL }}">{{ replace site.BaseURL "https://" "" | strings.TrimSuffix "/" }}</a> &middot; <span class="js-email" data-e="{{ site.Params.emailB64 }}">email on request</span></p>
+    </div>
+    <button class="btn btn-primary no-print" type="button" data-print>Download PDF</button>
+  </header>
+
+  <section class="resume-section">
+    <h2><span class="hash">#</span> Summary</h2>
+    <p>{{ $r.summary }}</p>
+  </section>
+
+  <section class="resume-section">
+    <h2><span class="hash">#</span> Core competencies</h2>
+    <ul class="chips">{{ range $r.competencies }}<li>{{ . }}</li>{{ end }}</ul>
+  </section>
+
+  <section class="resume-section">
+    <h2><span class="hash">#</span> Experience</h2>
+    <ol class="timeline">
+      {{ range $r.experience }}
+      <li class="job">
+        <div class="job-head">
+          <h3>{{ .role }} <span class="at">@ {{ .company }}</span></h3>
+          <p class="job-dates">{{ .start }} &ndash; {{ .end }} &middot; {{ .location }}</p>
+        </div>
+        <p>{{ .summary }}</p>
+        <ul>{{ range .highlights }}<li>{{ . }}</li>{{ end }}</ul>
+        <p class="tech"><span>Stack:</span> {{ .tech }}</p>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+
+  <div class="resume-grid">
+    <section class="resume-section">
+      <h2><span class="hash">#</span> Certifications</h2>
+      <ul class="plain">{{ range $r.certifications }}<li>{{ . }}</li>{{ end }}</ul>
+    </section>
+    <section class="resume-section">
+      <h2><span class="hash">#</span> Education</h2>
+      <ul class="plain">{{ range $r.education }}<li><strong>{{ .degree }}</strong><br><span class="muted">{{ .school }}, {{ .year }}</span></li>{{ end }}</ul>
+      <h2 class="mt"><span class="hash">#</span> Training</h2>
+      <ul class="plain small">{{ range $r.training }}<li>{{ . }}</li>{{ end }}</ul>
+    </section>
+  </div>
+</article>
+{{ end }}

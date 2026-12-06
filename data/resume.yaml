@@ -1,0 +1,151 @@
+# Single source of truth for the Resume page.
+# Agents and humans edit THIS file; the page (and its printable PDF view) is generated from it.
+
+name: "Nexido Alexander Disla Aybar"
+title: "Senior Database Administrator | Senior Database Engineer"
+location: "Huntersville, NC, USA"
+
+summary: >-
+  Results-driven Senior Database Administrator with 20 years of enterprise experience designing,
+  deploying, and managing large-scale relational database environments across Oracle, SQL Server,
+  MySQL, and PostgreSQL. Proven expertise in Oracle RAC, Data Guard, RMAN, ASM, and Exadata, with a
+  strong track record of leading database teams, architecting HA/DR solutions, and executing
+  zero-downtime migrations on Linux and Solaris infrastructure. Adept at performance tuning, capacity
+  planning, backup and recovery strategy, and security hardening in high-availability transactional
+  and data warehouse environments.
+
+competencies:
+  - Oracle RAC & Real Application Clusters
+  - Oracle Data Guard (Primary/Standby/Failover)
+  - Oracle RMAN Backup & Recovery
+  - Oracle ASM & Exadata Administration
+  - Oracle Cloud Control 13c / CloudWatch
+  - Performance Tuning & Query Optimization
+  - High Availability & Disaster Recovery Planning
+  - Table Partitioning & Data Compression
+  - AWS RDS, Aurora & EC2
+  - Microsoft SQL Server (2008–2016) Administration
+  - MySQL, MariaDB & PostgreSQL Administration
+  - Database Security & Access Control Hardening
+  - Data Replication (Shareplex, Data Guard, GoldenGate)
+  - Capacity Planning & Database Lifecycle Management
+  - PL/SQL, Bash & Python Scripting/Automation
+  - Linux (Oracle/RHEL/CentOS) & Solaris 10/11
+  - SSRS, SSAS, Power BI & IDERA Diagnostic
+  - Redis Cluster & Sentinel
+
+experience:
+  - role: "Senior Database Administrator / Team Lead"
+    company: "Tata Communications"
+    location: "Dominican Republic"
+    start: "Sep 2023"
+    end: "Present"
+    summary: >-
+      Lead a DBA team responsible for the availability, stability, and security of all relational
+      databases across mission-critical on-premises and cloud production environments.
+    highlights:
+      - "Managed Oracle RAC clusters and Data Guard configurations to meet zero RPO/RTO SLAs."
+      - "Spearheaded the full on-premises-to-AWS migration of Oracle, PostgreSQL, and MySQL databases, including high-performance Aurora MySQL and PostgreSQL clusters, from proof of concept to production cutover."
+      - "Own installation, patching, monitoring, performance tuning, capacity planning, and disaster recovery."
+      - "Run annual capacity reviews ahead of seasonal peaks (Black Friday) for high-volume retail messaging loads."
+    tech: "Oracle 19c/12c/11g, RAC, Data Guard, RMAN, ASM, Cloud Control 13c, AWS Aurora (MySQL & PostgreSQL), AWS RDS, EC2, PostgreSQL, MySQL"
+
+  - role: "Senior Database Engineer"
+    company: "DGII (Government Revenue Agency)"
+    location: "Dominican Republic"
+    start: "Dec 2018"
+    end: "Sep 2023"
+    summary: >-
+      Sole senior DBA for the national tax authority, with end-to-end ownership of all relational
+      (Oracle, SQL Server, MySQL) and non-relational (Redis) databases.
+    highlights:
+      - "Implemented Oracle Data Guard across all production databases for near-zero data loss and automated failover."
+      - "Led the Oracle 11g to 19c upgrade with minimal downtime across all environments."
+      - "Replaced fragmented ad-hoc backups with centralized Veritas NetBackup."
+      - "Deployed Shareplex for HA and data integration, and Redis for high-speed XML document storage."
+      - "Automated multi-environment database provisioning with Dev and QA; built an SSRS/SSAS reporting layer integrated with Power BI."
+    tech: "Oracle 19c/18c/12c/11g, RAC, Data Guard, RMAN, ASM, Exadata, Cloud Control 13c, Redis, MySQL, SQL Server, Shareplex, PL/SQL, Bash, Solaris 11, Oracle Linux, SSRS, SSAS, Power BI"
+
+  - role: "Senior Database Administrator / Team Lead"
+    company: "EDESUR (Dominican Energy Distribution)"
+    location: "Dominican Republic"
+    start: "Mar 2017"
+    end: "Dec 2018"
+    summary: >-
+      Led the DBA team supporting all relational database platforms for a national energy utility.
+    highlights:
+      - "Migrated single-instance Oracle to Oracle RAC on Oracle SuperCluster."
+      - "Upgraded the full Oracle estate from 11g to 12c with zero business disruption."
+      - "Redesigned data warehouse file distribution on disk arrays, improving query speed by over 400%."
+      - "Migrated SQL Server 2008/2012 to 2016 with full schema validation and benchmarking."
+      - "Centralized monitoring of all Oracle databases and operating systems with Cloud Control 12c."
+    tech: "Oracle 12c/11g/10g, RAC, Data Guard, ASM, RMAN, Cloud Control 12c, Exadata, SQL Server 2008–2016, MySQL, PL/SQL, Foglight, Solaris 11, Linux, Pentaho, SSRS"
+
+  - role: "Senior Database Administrator"
+    company: "mGage, a Vivial Company"
+    location: "Dominican Republic"
+    start: "Mar 2016"
+    end: "Feb 2017"
+    summary: >-
+      Administered all Oracle platforms for a telecommunications messaging company.
+    highlights:
+      - "Migrated storage from Hitachi AMS1000 to Nimble via Oracle ASM, improving I/O throughput."
+      - "Deployed Oracle Grid Infrastructure across production, development, and QA."
+      - "Implemented Cloud Control 12c for end-to-end monitoring and alerting."
+    tech: "Oracle 12c/11g/10g, RAC, Data Guard, RMAN, ASM, Cloud Control 12c, PostgreSQL, MySQL, MongoDB, CentOS 6, Bash"
+
+  - role: "Oracle DBA Consultant (Contract)"
+    company: "Digicel (via Oracle Latin America)"
+    location: "Port-au-Prince, Haiti"
+    start: "Apr 2011"
+    end: "May 2011"
+    summary: >-
+      Migrated a 35 TB data warehouse from Oracle 9i to 11g on Exadata.
+    highlights:
+      - "Used Oracle GoldenGate and CTAS for near-zero-downtime migration with full data integrity validation."
+      - "Installed and configured Oracle RAC on the Exadata target."
+      - "Optimized the platform with partitioning, advanced compression, and RMAN backup strategy."
+    tech: "Oracle 9i/11g, Data Guard, GoldenGate, RMAN, RAC, Exadata, Oracle Linux"
+
+  - role: "DBA & Unix Administrator"
+    company: "EDESUR (Dominican Energy Distribution)"
+    location: "Dominican Republic"
+    start: "Sep 2006"
+    end: "Mar 2016"
+    summary: >-
+      Ten years as DBA and Unix/Linux administrator for one of the country's largest energy utilities.
+    highlights:
+      - "Migrated Oracle 9i (filesystem) to 11g on ASM, and SQL Server 2000/2005 to 2008."
+      - "Deployed Oracle Grid 11g to move all databases to a clustered HA architecture."
+      - "Replaced file-based backups with RMAN, improving recovery reliability and speed."
+    tech: "Oracle 11g/10g/9i, ASM, RMAN, Enterprise Manager, SQL Server 2000–2012, MySQL, PL/SQL, Bash, Solaris 10, Red Hat Linux"
+
+education:
+  - degree: "Bachelor of Science in Systems Engineering"
+    school: "O&M University, Santo Domingo, Dominican Republic"
+    year: "2006"
+
+certifications:
+  - "Oracle Autonomous Database Cloud 2019 Certified Specialist"
+  - "Oracle Cloud Infrastructure 2019 Architect Professional"
+  - "Oracle Cloud Infrastructure 2019 Architect Associate"
+  - "Oracle Cloud Infrastructure Foundations 2020 Certified Associate"
+  - "Oracle Certified Professional, MySQL 8.0 Database Administrator"
+  - "ITIL Foundation Certificate in IT Service Management"
+  - "SCRUM Foundation Professional Certification (SFPC)"
+  - "IELTS (International English Language Testing System)"
+
+training:
+  - "Oracle Database 19c: Administration Workshop"
+  - "Oracle Database 19c: Performance Management and Tuning"
+  - "Oracle Database 19c: Data Guard Administration Workshop"
+  - "Oracle Database 19c: Backup and Recovery"
+  - "Oracle Database 19c: Multitenant Architecture"
+  - "Oracle Database 19c: Security Fundamentals, Data Confidentiality & Encryption"
+  - "SQL Server 2016 Performance Tuning and Optimizing SQL Databases (10987C)"
+  - "Maintaining a Microsoft SQL Server 2008 R2 Database (MOC 6231)"
+  - "Oracle Enterprise Manager Ops Center 12c Administration"
+  - "Oracle Solaris 11: System Administration & Performance Management"
+  - "Veritas NetBackup 8.1.2 Administration & Advanced Administration"
+  - "Oracle WebLogic Server 14c: Administration I & II"
+  - "Building AI Literacy"

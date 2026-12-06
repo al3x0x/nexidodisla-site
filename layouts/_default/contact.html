@@ -1,0 +1,20 @@
+{{ define "main" }}
+<section class="page">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  <div class="contact-grid">
+    <div class="prose">{{ .Content }}</div>
+    <div class="card contact-card">
+      <h3>Reach me</h3>
+      <ul class="contact-list">
+        <li><span class="label">Email</span><span class="js-email" data-e="{{ site.Params.emailB64 }}" data-link="1">enable JavaScript to see the address</span></li>
+        <li><span class="label">LinkedIn</span><a href="{{ site.Params.linkedin }}" rel="noopener" target="_blank">nexido-alexander-disla-aybar</a></li>
+        <li><span class="label">GitHub</span><a href="{{ site.Params.github }}" rel="noopener" target="_blank">{{ replace site.Params.github "https://github.com/" "" }}</a></li>
+        <li><span class="label">Location</span><span>{{ site.Params.location }}</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+{{ end }}

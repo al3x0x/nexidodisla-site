@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="page">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <div class="projects">
+    {{ range hugo.Data.projects }}
+    <article class="card project">
+      <p class="post-meta">{{ .year }}</p>
+      <h3>{{ .title }}</h3>
+      <dl>
+        <dt>Problem</dt><dd>{{ .problem }}</dd>
+        <dt>Approach</dt><dd>{{ .approach }}</dd>
+        <dt>Result</dt><dd>{{ .result }}</dd>
+      </dl>
+      <p class="tags">{{ range .stack }}<span class="tag">{{ . }}</span>{{ end }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

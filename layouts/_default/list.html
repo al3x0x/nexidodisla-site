@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="page">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <div class="post-list">
+    {{ range .Paginator.Pages }}{{ partial "post-item.html" . }}{{ else }}<p class="muted">No posts yet. The first one is on its way.</p>{{ end }}
+  </div>
+  {{ template "_internal/pagination.html" . }}
+</section>
+{{ end }}

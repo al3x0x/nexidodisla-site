@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article class="page">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ if eq .Section "blog" }}
+    <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> &middot; {{ .ReadingTime }} min read
+      {{ with .Params.tags }} &middot; {{ range . }}<a class="tag" href="{{ (printf "tags/%s/" (urlize .)) | relURL }}">{{ . }}</a>{{ end }}{{ end }}</p>
+    {{ else }}{{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}{{ end }}
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  {{ if eq .Section "blog" }}
+  <nav class="post-nav">
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

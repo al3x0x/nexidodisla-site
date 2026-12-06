@@ -1,0 +1,6 @@
+<article class="post-item">
+  <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time> &middot; {{ .ReadingTime }} min read</p>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Summary | plainify | truncate 180 }}</p>
+  {{ with .Params.tags }}<p class="tags">{{ range . }}<a class="tag" href="{{ (printf "tags/%s/" (urlize .)) | relURL }}">{{ . }}</a>{{ end }}</p>{{ end }}
+</article>
