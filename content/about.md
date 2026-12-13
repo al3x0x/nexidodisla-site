@@ -3,7 +3,7 @@ title: "About"
 description: "Twenty years keeping critical databases available, fast and recoverable."
 ---
 
-I'm **Nexido Disla**, a Senior Database Administrator and Database Engineer based in Huntersville, North Carolina.
+I'm **Nexido Disla**, a Senior Database Administrator and Database Engineer based in the United States.
 For the past twenty years I've been the person responsible for databases that can't go down: a national tax
 authority, one of the Dominican Republic's largest energy utilities, telecom messaging platforms that peak on
 Black Friday, and a carrier's 35 TB data warehouse.
