@@ -12,7 +12,7 @@ enableGitInfo = false
   fullName = "Nexido Alexander Disla Aybar"
   tagline = "Senior Database Administrator | Senior Database Engineer"
   description = "Nexido Disla, Senior Database Engineer with 20 years of Oracle, PostgreSQL, MySQL and SQL Server experience. HA/DR, migrations, performance tuning, cloud and automation."
-  location = "Huntersville, NC, USA"
+  location = "United States"
   linkedin = "https://www.linkedin.com/in/nexido-alexander-disla-aybar-a0113145"
   github = "https://github.com/al3x0x"
   # Email is stored base64-encoded and decoded in the browser to reduce spam scraping.
