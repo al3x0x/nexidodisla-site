@@ -105,18 +105,30 @@ docker run --rm hello-world
 
 1. In the Cloudflare dashboard, open **nexidodisla.com** (bought through Cloudflare Registrar, so DNS is already there).
 2. **SSL/TLS → Edge Certificates:** turn on *Always Use HTTPS*; set *Minimum TLS Version* to 1.2.
-3. **Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared.** Name it `zeus`.
+3. **Networking → Tunnels → Create a tunnel → Cloudflared.** Name it `zeus`.
+   (Older dashboards had this under *Zero Trust → Networks → Tunnels*; direct link:
+   `https://dash.cloudflare.com/?to=/:account/tunnels`.)
 4. On the install screen choose **Docker** and copy only the token (the long string after `--token`).
    Keep it secret. It goes in `.env` on zeus in step 6. **Don't paste it into chat or commit it.**
-5. **Public hostnames** for the tunnel:
+   Don't run the install command; `compose.yaml` runs cloudflared. The tunnel shows *Inactive* until step 8.
+5. **Published application routes** (formerly "Public hostnames"). The wizard does not ask for these after the
+   install screen; add them afterwards: **Networking → Tunnels → `zeus` → Routes tab → Add route → Published application**,
+   once per row, then **Add route**:
 
-   | Subdomain | Domain | Service |
-   |---|---|---|
-   | *(empty)* | nexidodisla.com | `HTTP` → `site:8080` |
-   | www | nexidodisla.com | `HTTP` → `site:8080` |
+   | Subdomain | Domain | Path | Service URL |
+   |---|---|---|---|
+   | *(empty)* | nexidodisla.com | *(empty)* | `http://site:8080` |
+   | www | nexidodisla.com | *(empty)* | `http://site:8080` |
 
-6. **Rules → Redirect Rules → Create:** "www to apex". When hostname equals `www.nexidodisla.com`,
-   dynamic redirect to `concat("https://nexidodisla.com", http.request.uri.path)`, status 301, preserve query string.
+   `site` is the compose service name on the shared `web` network, so not `localhost`. If the form shows a separate
+   type drop-down, pick **HTTP** and enter `site:8080`. Saving a route creates the proxied DNS record automatically.
+6. **Rules → Redirect Rules → Create rule:** "www to apex". Custom filter expression: *Hostname* equals
+   `www.nexidodisla.com`. Then: **Dynamic**, expression `concat("https://nexidodisla.com", http.request.uri.path)`,
+   status **301**, tick **Preserve query string**, **Deploy**.
+
+> If you looked up the domain before the routes existed, resolvers (including your router) may cache "no such record"
+> for up to 30 minutes (the zone's negative TTL). Check with `dig +short @1.1.1.1 nexidodisla.com`, or test without DNS:
+> `curl -sI --resolve nexidodisla.com:443:<any Cloudflare IP from that dig> https://nexidodisla.com/`.
 
 ## 6. App directory on zeus
 
